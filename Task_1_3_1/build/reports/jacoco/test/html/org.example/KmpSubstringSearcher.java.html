@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>KmpSubstringSearcher.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Task_1_3_1</a> &gt; <a href="index.source.html" class="el_package">org.example</a> &gt; <span class="el_source">KmpSubstringSearcher.java</span></div><h1>KmpSubstringSearcher.java</h1><pre class="source lang-java linenums">package org.example;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+<span class="fc" id="L11">public class KmpSubstringSearcher implements SubstringSearcher {</span>
+
+    private static int[] prefixFunction(int[] pattern) {
+<span class="fc" id="L14">        int[] prefix = new int[pattern.length];</span>
+
+<span class="fc bfc" id="L16" title="All 2 branches covered.">        for (int i = 1; i &lt; pattern.length; i++) {</span>
+<span class="fc" id="L17">            int j = prefix[i - 1];</span>
+
+<span class="pc bpc" id="L19" title="1 of 4 branches missed.">            while (j &gt; 0 &amp;&amp; pattern[i] != pattern[j]) {</span>
+<span class="nc" id="L20">                j = prefix[j - 1];</span>
+            }
+
+<span class="fc bfc" id="L23" title="All 2 branches covered.">            if (pattern[i] == pattern[j]) {</span>
+<span class="fc" id="L24">                j++;</span>
+            }
+
+<span class="fc" id="L27">            prefix[i] = j;</span>
+        }
+
+<span class="fc" id="L30">        return prefix;</span>
+    }
+
+    @Override
+    public List&lt;Long&gt; find(Path file, String pattern) throws IOException {
+<span class="pc bpc" id="L35" title="1 of 2 branches missed.">        if (pattern.isEmpty()) {</span>
+<span class="nc" id="L36">            throw new IllegalArgumentException(&quot;Pattern cannot be empty&quot;);</span>
+        }
+
+<span class="fc" id="L39">        int[] patternCodePoints = pattern.codePoints().toArray();</span>
+<span class="fc" id="L40">        int[] prefix = prefixFunction(patternCodePoints);</span>
+
+<span class="fc" id="L42">        List&lt;Long&gt; positions = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L44">        int j = 0;</span>
+<span class="fc" id="L45">        long position = 0;</span>
+
+<span class="fc" id="L47">        try (BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {</span>
+            int codePoint;
+
+<span class="fc bfc" id="L50" title="All 2 branches covered.">            while ((codePoint = readCodePoint(reader)) != -1) {</span>
+
+<span class="fc bfc" id="L52" title="All 4 branches covered.">                while (j &gt; 0 &amp;&amp; codePoint != patternCodePoints[j]) {</span>
+<span class="fc" id="L53">                    j = prefix[j - 1];</span>
+                }
+
+<span class="fc bfc" id="L56" title="All 2 branches covered.">                if (codePoint == patternCodePoints[j]) {</span>
+<span class="fc" id="L57">                    j++;</span>
+                }
+
+<span class="fc bfc" id="L60" title="All 2 branches covered.">                if (j == patternCodePoints.length) {</span>
+<span class="fc" id="L61">                    positions.add(position - patternCodePoints.length + 1);</span>
+<span class="fc" id="L62">                    j = prefix[j - 1];</span>
+                }
+
+<span class="fc" id="L65">                position++;</span>
+            }
+        }
+
+<span class="fc" id="L69">        return positions;</span>
+    }
+
+    private static int readCodePoint(BufferedReader reader) throws IOException {
+
+<span class="fc" id="L74">        int first = reader.read();</span>
+
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        if (first == -1) {</span>
+<span class="fc" id="L77">            return -1;</span>
+        }
+
+<span class="fc" id="L80">        char ch = (char) first;</span>
+
+<span class="fc bfc" id="L82" title="All 2 branches covered.">        if (Character.isHighSurrogate(ch)) {</span>
+<span class="fc" id="L83">            int second = reader.read();</span>
+
+<span class="pc bpc" id="L85" title="2 of 4 branches missed.">            if (second == -1 || !Character.isLowSurrogate((char) second)) {</span>
+<span class="nc" id="L86">                throw new IOException(&quot;Invalid surrogate pair&quot;);</span>
+            }
+
+<span class="fc" id="L89">            return Character.toCodePoint(ch, (char) second);</span>
+        }
+
+<span class="pc bpc" id="L92" title="1 of 2 branches missed.">        if (Character.isLowSurrogate(ch)) {</span>
+<span class="nc" id="L93">            throw new IOException(&quot;Unexpected low surrogate&quot;);</span>
+        }
+
+<span class="fc" id="L96">        return first;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
