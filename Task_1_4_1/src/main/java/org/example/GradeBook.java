@@ -28,7 +28,7 @@ public class GradeBook {
     @Getter
     private int currentSemester;
 
-    private final Map<CurriculumEntry, Grade> grades = new HashMap<>();
+    private final Map<CurriculumEntry, List<Grade>> grades = new HashMap<>();
     private final Set<CurriculumEntry> curriculum;
 
     /**
@@ -69,7 +69,7 @@ public class GradeBook {
 
     /**
      * Добавляет предусмотренную учебным планом оценку за текущий или предыдущий семестр.
-     * Повторное выставление оценки за ту же аттестацию заменяет прежнюю оценку.
+     * Каждая повторная оценка добавляется в историю попыток и становится актуальной.
      *
      * @param entry запись об оценке
      * @throws IllegalArgumentException если семестр ещё не наступил или в плане нет соответствующей записи
@@ -89,7 +89,18 @@ public class GradeBook {
             throw new IllegalArgumentException("Аттестация отсутствует в учебном плане.");
         }
 
-        grades.put(assessment, entry.grade());
+        grades.computeIfAbsent(assessment, key -> new ArrayList<>()).add(entry.grade());
+    }
+
+    /**
+     * Возвращает неизменяемый снимок истории оценок за аттестацию.
+     *
+     * @param assessment аттестация, для которой запрашивается история
+     * @return оценки в порядке добавления или пустой список при отсутствии оценок
+     */
+    public List<Grade> getGradeHistory(@NonNull CurriculumEntry assessment) {
+        List<Grade> history = grades.get(assessment);
+        return history == null ? List.of() : List.copyOf(history);
     }
 
     /**
@@ -100,16 +111,10 @@ public class GradeBook {
     public List<GradeEntry> getEntries() {
         List<GradeEntry> entries = new ArrayList<>(grades.size());
 
-        for (Map.Entry<CurriculumEntry, Grade> entry : grades.entrySet()) {
-            CurriculumEntry assessment = entry.getKey();
-            entries.add(
-                    new GradeEntry(
-                        assessment.subject(),
-                        assessment.semester(),
-                        assessment.assessmentType(),
-                        entry.getValue()
-                    )
-            );
+        for (CurriculumEntry assessment : grades.keySet()) {
+            entries.add(new GradeEntry(
+                    assessment.subject(), assessment.semester(), assessment.assessmentType(),
+                    getActualGrade(assessment)));
         }
 
         return List.copyOf(entries);
@@ -124,10 +129,10 @@ public class GradeBook {
         int sum = 0;
         int count = 0;
 
-        for (Map.Entry<CurriculumEntry, Grade> entry : grades.entrySet()) {
-            Grade grade = entry.getValue();
+        for (CurriculumEntry assessment : grades.keySet()) {
+            Grade grade = getActualGrade(assessment);
 
-            if (entry.getKey().assessmentType().contributesToAverage() && grade.isNumeric()) {
+            if (assessment.assessmentType().contributesToAverage() && grade.isNumeric()) {
                 sum += grade.getValue();
                 count++;
             }
@@ -140,7 +145,7 @@ public class GradeBook {
     /**
      * Проверяет право на перевод с платного обучения на бюджет начиная с третьего семестра.
      * Текущий семестр считается незавершённым, поэтому проверяются две предыдущие сессии.
-     * Для каждого экзамена из учебного плана требуется актуальная оценка.
+     * Каждый экзамен из учебного плана должен быть сдан с первой попытки.
      *
      * @return {@code true}, если в каждой сессии есть хотя бы один экзамен и все экзамены
      *         сданы на {@link Grade#GOOD} или {@link Grade#EXCELLENT}
@@ -163,8 +168,8 @@ public class GradeBook {
                 continue;
             }
 
-            Grade grade = grades.get(assessment);
-            if (grade != Grade.GOOD && grade != Grade.EXCELLENT) {
+            Grade grade = getActualGrade(assessment);
+            if (hasRetakes(assessment) || (grade != Grade.GOOD && grade != Grade.EXCELLENT)) {
                 return false;
             }
 
@@ -180,6 +185,7 @@ public class GradeBook {
 
     /**
      * Проверяет возможность получения диплома с отличием по последним итоговым аттестациям.
+     * Для каждой аттестации учитывается оценка за последнюю попытку.
      * До получения оценки за ВКР отсутствующие оценки считаются отличными.
      * Оценка за ВКР проверяется отдельно от доли отличных оценок.
      *
@@ -208,7 +214,7 @@ public class GradeBook {
             return false;
         }
 
-        Grade thesisGrade = grades.get(thesisDefense);
+        Grade thesisGrade = getActualGrade(thesisDefense);
         boolean forecasting = thesisGrade == null;
 
         if (!forecasting && thesisGrade != Grade.EXCELLENT) {
@@ -217,7 +223,7 @@ public class GradeBook {
 
         int excellentCount = 0;
         for (CurriculumEntry assessment : finalAssessments.values()) {
-            Grade grade = grades.get(assessment);
+            Grade grade = getActualGrade(assessment);
             if (grade == null && forecasting) {
                 grade = Grade.EXCELLENT;
             }
@@ -235,7 +241,7 @@ public class GradeBook {
     /**
      * Проверяет право на повышенную стипендию по последней завершённой сессии.
      * Экзамены, дифференцированные зачёты и защиты практики должны быть сданы на отлично.
-     * Для каждой предусмотренной аттестации учитывается последняя добавленная оценка.
+     * Все обязательные аттестации должны быть сданы с первой попытки.
      *
      * @return {@code true}, если студент учится на бюджете, в предыдущем семестре есть итоговые
      *         аттестации и все они сданы на требуемую оценку
@@ -263,7 +269,7 @@ public class GradeBook {
                 continue;
             }
 
-            if (grades.get(assessment) != requiredGrade) {
+            if (hasRetakes(assessment) || getActualGrade(assessment) != requiredGrade) {
                 return false;
             }
 
@@ -287,6 +293,16 @@ public class GradeBook {
             }
         }
         currentSemester = semester;
+    }
+
+    private Grade getActualGrade(CurriculumEntry assessment) {
+        List<Grade> history = grades.get(assessment);
+        return history == null ? null : history.getLast();
+    }
+
+    private boolean hasRetakes(CurriculumEntry assessment) {
+        List<Grade> history = grades.get(assessment);
+        return history != null && history.size() > 1;
     }
 
     private static void validateSemester(int semester) {
