@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
 import org.example.model.EducationForm;
+import org.example.model.Grade;
 import org.example.model.GradeEntry;
 
 /** Электронная зачётная книжка студента. */
@@ -53,6 +54,24 @@ public class GradeBook {
      */
     public List<GradeEntry> getEntries() {
         return List.copyOf(entries);
+    }
+
+    /**
+     * Вычисляет средний балл по учитываемым числовым оценкам за все семестры.
+     *
+     * @return средний балл без округления или {@code 0.0}, если подходящих оценок нет
+     */
+    public double getAverageGrade() {
+        long sum = 0;
+        int count = 0;
+        for (GradeEntry entry : entries) {
+            Grade grade = entry.grade();
+            if (entry.assessmentType().contributesToAverage() && grade.isNumeric()) {
+                sum += grade.getValue();
+                count++;
+            }
+        }
+        return count == 0 ? 0.0 : (double) sum / count;
     }
 
     /**
