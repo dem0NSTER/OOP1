@@ -22,4 +22,16 @@ public enum AssessmentType {
             default -> false;
         };
     }
+
+    /**
+     * Определяет, может ли этот вид контроля быть итоговой аттестацией для диплома с отличием.
+     *
+     * @return {@code true} для экзамена, дифференцированного зачёта и защиты практики
+     */
+    public boolean contributesToHonorsDiploma() {
+        return switch (this) {
+            case EXAM, DIFFERENTIATED_CREDIT, PRACTICE_DEFENSE -> true;
+            default -> false;
+        };
+    }
 }
