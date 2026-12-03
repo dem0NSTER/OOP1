@@ -1,17 +1,79 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class GradeBook {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import java.util.ArrayList;
+import java.util.List;
+import lombok.Getter;
+import lombok.NonNull;
+import lombok.Setter;
+import org.example.model.EducationForm;
+import org.example.model.GradeEntry;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+/** Электронная зачётная книжка студента. */
+public class GradeBook {
+    /** Форма обучения студента. */
+    @Getter
+    @Setter
+    @NonNull
+    private EducationForm educationForm;
+
+    /** Номер текущего семестра. */
+    @Getter
+    private int currentSemester;
+
+    private final List<GradeEntry> entries = new ArrayList<>();
+
+    /**
+     * Создаёт зачётную книжку для указанной формы обучения и семестра.
+     *
+     * @param educationForm форма обучения
+     * @param currentSemester текущий семестр от 1 до 8 включительно
+     */
+    public GradeBook(@NonNull EducationForm educationForm, int currentSemester) {
+        validateSemester(currentSemester);
+        this.educationForm = educationForm;
+        this.currentSemester = currentSemester;
+    }
+
+    /**
+     * Добавляет оценку за текущий или предыдущий семестр.
+     *
+     * @param entry запись об оценке
+     */
+    public void addGrade(@NonNull GradeEntry entry) {
+        if (entry.semester() > currentSemester) {
+            throw new IllegalArgumentException("Нельзя добавить оценку за семестр позже текущего.");
+        }
+        entries.add(entry);
+    }
+
+    /**
+     * Возвращает неизменяемую копию списка оценок.
+     *
+     * @return записи об оценках в порядке добавления
+     */
+    public List<GradeEntry> getEntries() {
+        return List.copyOf(entries);
+    }
+
+    /**
+     * Устанавливает текущий семестр с учётом уже добавленных оценок.
+     *
+     * @param semester новый текущий семестр от 1 до 8 включительно
+     */
+    public void setCurrentSemester(int semester) {
+        validateSemester(semester);
+        for (GradeEntry entry : entries) {
+            if (entry.semester() > semester) {
+                throw new IllegalArgumentException(
+                        "Текущий семестр не может быть раньше семестра уже добавленной оценки.");
+            }
+        }
+        currentSemester = semester;
+    }
+
+    private static void validateSemester(int semester) {
+        if (semester < 1 || semester > 8) {
+            throw new IllegalArgumentException("Номер семестра должен быть от 1 до 8 включительно.");
         }
     }
 }
