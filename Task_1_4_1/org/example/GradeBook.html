@@ -144,7 +144,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAverageGrade()" class="member-name-link">getAverageGrade</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Вычисляет средний балл по актуальным числовым оценкам за учитываемые аттестации всех семестров.</div>
+<div class="block">Вычисляет средний балл по актуальным числовым оценкам за все семестры.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="model/CurriculumEntry.html" title="class in org.example.model">CurriculumEntry</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurriculum()" class="member-name-link">getCurriculum</a>()</code></div>
@@ -235,7 +235,8 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>entry</code> - запись об оценке</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - если семестр ещё не наступил или в плане нет соответствующей записи</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - если семестр ещё не наступил
+        или аттестация отсутствует в учебном плане</dd>
 </dl>
 </div>
 </section>
@@ -274,7 +275,7 @@ loadScripts(document, 'script');</script>
 <h3>getAverageGrade</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getAverageGrade</span>()</div>
-<div class="block">Вычисляет средний балл по актуальным числовым оценкам за учитываемые аттестации всех семестров.</div>
+<div class="block">Вычисляет средний балл по актуальным числовым оценкам за все семестры.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>средний балл без округления или <code>0.0</code>, если подходящих оценок нет</dd>
