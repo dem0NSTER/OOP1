@@ -72,7 +72,8 @@ public class GradeBook {
      * Каждая повторная оценка добавляется в историю попыток и становится актуальной.
      *
      * @param entry запись об оценке
-     * @throws IllegalArgumentException если семестр ещё не наступил или в плане нет соответствующей записи
+     * @throws IllegalArgumentException если семестр ещё не наступил
+     *         или аттестация отсутствует в учебном плане
      */
     public void addGrade(@NonNull GradeEntry entry) {
         if (entry.semester() > currentSemester) {
@@ -121,7 +122,7 @@ public class GradeBook {
     }
 
     /**
-     * Вычисляет средний балл по актуальным числовым оценкам за учитываемые аттестации всех семестров.
+     * Вычисляет средний балл по актуальным числовым оценкам за все семестры.
      *
      * @return средний балл без округления или {@code 0.0}, если подходящих оценок нет
      */
@@ -307,7 +308,8 @@ public class GradeBook {
 
     private static void validateSemester(int semester) {
         if (semester < 1 || semester > 8) {
-            throw new IllegalArgumentException("Номер семестра должен быть от 1 до 8 включительно.");
+            throw new IllegalArgumentException(
+                    "Номер семестра должен быть от 1 до 8 включительно.");
         }
     }
 }

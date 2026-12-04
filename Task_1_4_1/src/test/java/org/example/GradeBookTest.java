@@ -38,11 +38,15 @@ class GradeBookTest {
                     () -> new GradeEntry("Алгебра", semester, EXAM, GOOD));
         }
         for (String subject : List.of("", " \t\n")) {
-            assertThrows(IllegalArgumentException.class, () -> new CurriculumEntry(subject, 1, EXAM));
-            assertThrows(IllegalArgumentException.class, () -> new GradeEntry(subject, 1, EXAM, GOOD));
+            assertThrows(IllegalArgumentException.class,
+                    () -> new CurriculumEntry(subject, 1, EXAM));
+            assertThrows(IllegalArgumentException.class,
+                    () -> new GradeEntry(subject, 1, EXAM, GOOD));
         }
-        assertThrows(IllegalArgumentException.class, () -> new GradeEntry("Алгебра", 1, CREDIT, GOOD));
-        assertThrows(IllegalArgumentException.class, () -> new GradeEntry("Алгебра", 1, EXAM, PASSED));
+        assertThrows(IllegalArgumentException.class,
+                () -> new GradeEntry("Алгебра", 1, CREDIT, GOOD));
+        assertThrows(IllegalArgumentException.class,
+                () -> new GradeEntry("Алгебра", 1, EXAM, PASSED));
     }
 
     @Test
@@ -62,7 +66,8 @@ class GradeBookTest {
         assertTrue(book.getEntries().isEmpty());
 
         for (int semester : new int[]{0, 9}) {
-            assertThrows(IllegalArgumentException.class, () -> gradeBook(BUDGET, semester, currentExam));
+            assertThrows(IllegalArgumentException.class,
+                    () -> gradeBook(BUDGET, semester, currentExam));
             assertThrows(IllegalArgumentException.class, () -> book.setCurrentSemester(semester));
         }
         assertEquals(2, book.getCurrentSemester());
@@ -82,7 +87,7 @@ class GradeBookTest {
         CurriculumEntry exam = new CurriculumEntry("Алгебра", 1, EXAM);
         CurriculumEntry credit = new CurriculumEntry("Практикум", 1, CREDIT);
         List<CurriculumEntry> plan = new ArrayList<>(List.of(exam, credit));
-        GradeBook book = new GradeBook(BUDGET, 1, plan);
+        final GradeBook book = new GradeBook(BUDGET, 1, plan);
 
         plan.clear();
         plan.add(null);
@@ -120,7 +125,8 @@ class GradeBookTest {
         CurriculumEntry colloquium = new CurriculumEntry("Логика", 2, COLLOQUIUM);
         CurriculumEntry firstExam = new CurriculumEntry("Алгебра", 1, EXAM);
         CurriculumEntry secondExam = new CurriculumEntry("Алгебра", 2, EXAM);
-        CurriculumEntry differentiatedCredit = new CurriculumEntry("Физика", 2, DIFFERENTIATED_CREDIT);
+        CurriculumEntry differentiatedCredit =
+                new CurriculumEntry("Физика", 2, DIFFERENTIATED_CREDIT);
         CurriculumEntry practice = new CurriculumEntry("Практика", 4, PRACTICE_DEFENSE);
         CurriculumEntry thesis = new CurriculumEntry("ВКР", 8, THESIS_DEFENSE);
         GradeBook book = gradeBook(BUDGET, 8, credit, assignment, test, colloquium,
@@ -151,7 +157,8 @@ class GradeBookTest {
         CurriculumEntry anotherExam = new CurriculumEntry("Геометрия", 3, EXAM);
         CurriculumEntry credit = new CurriculumEntry("Практикум", 3, DIFFERENTIATED_CREDIT);
         CurriculumEntry currentExam = new CurriculumEntry("Алгоритмы", 4, EXAM);
-        GradeBook book = gradeBook(PAID, 2, olderExam, earlierExam, laterExam, anotherExam, credit, currentExam);
+        GradeBook book = gradeBook(PAID, 2, olderExam, earlierExam, laterExam, anotherExam,
+                credit, currentExam);
 
         addGrade(book, olderExam, SATISFACTORY);
         assertFalse(book.canTransferToBudget(), "До третьего семестра нет двух завершённых сессий");
@@ -162,63 +169,76 @@ class GradeBookTest {
         addGrade(book, credit, SATISFACTORY);
         addGrade(book, currentExam, SATISFACTORY);
         addGrade(book, currentExam, EXCELLENT);
-        assertFalse(book.canTransferToBudget(), "Во втором семестре пока нет экзаменационной оценки");
+        assertFalse(book.canTransferToBudget(),
+                "Во втором семестре пока нет экзаменационной оценки");
 
         addGrade(book, earlierExam, GOOD);
-        assertFalse(book.canTransferToBudget(), "Один из обязательных экзаменов третьего семестра ещё не сдан");
+        assertFalse(book.canTransferToBudget(),
+                "Один из обязательных экзаменов третьего семестра ещё не сдан");
         addGrade(book, anotherExam, GOOD);
-        assertTrue(book.canTransferToBudget(), "Все экзамены второго и третьего семестров сданы на 4 или 5");
+        assertTrue(book.canTransferToBudget(),
+                "Все экзамены второго и третьего семестров сданы на 4 или 5");
         book.setEducationForm(BUDGET);
         assertFalse(book.canTransferToBudget(), "Студент уже учится на бюджете");
         book.setEducationForm(PAID);
         addGrade(book, anotherExam, GOOD);
-        assertFalse(book.canTransferToBudget(), "Повторно выставленная четвёрка считается пересдачей");
+        assertFalse(book.canTransferToBudget(),
+                "Повторно выставленная четвёрка считается пересдачей");
 
         GradeBook retakeBook = gradeBook(PAID, 4, earlierExam, laterExam);
         addGrade(retakeBook, earlierExam, GOOD);
         addGrade(retakeBook, laterExam, SATISFACTORY);
         assertFalse(retakeBook.canTransferToBudget(), "Тройка за экзамен с первой попытки");
         addGrade(retakeBook, laterExam, EXCELLENT);
-        assertFalse(retakeBook.canTransferToBudget(), "Даже пятёрка после пересдачи не даёт права на перевод");
+        assertFalse(retakeBook.canTransferToBudget(),
+                "Даже пятёрка после пересдачи не даёт права на перевод");
 
         GradeBook onlyEarlierSession = gradeBook(PAID, 4, earlierExam);
         addGrade(onlyEarlierSession, earlierExam, GOOD);
-        assertFalse(onlyEarlierSession.canTransferToBudget(), "В последней завершённой сессии нет экзамена");
+        assertFalse(onlyEarlierSession.canTransferToBudget(),
+                "В последней завершённой сессии нет экзамена");
     }
 
     @Test
     void forecastsHonorsUsingLastPlannedAssessmentForEachSubject() {
         CurriculumEntry earlierExam = new CurriculumEntry("Алгебра", 1, EXAM);
-        CurriculumEntry sameSemesterCredit = new CurriculumEntry("Алгебра", 3, DIFFERENTIATED_CREDIT);
+        CurriculumEntry sameSemesterCredit =
+                new CurriculumEntry("Алгебра", 3, DIFFERENTIATED_CREDIT);
         CurriculumEntry finalExam = new CurriculumEntry("Алгебра", 3, EXAM);
         CurriculumEntry regularCredit = new CurriculumEntry("Алгебра", 3, CREDIT);
         CurriculumEntry physics = new CurriculumEntry("Физика", 2, EXAM);
         CurriculumEntry practice = new CurriculumEntry("Практика", 3, PRACTICE_DEFENSE);
         CurriculumEntry algorithms = new CurriculumEntry("Алгоритмы", 4, EXAM);
         CurriculumEntry thesis = new CurriculumEntry("ВКР", 8, THESIS_DEFENSE);
-        GradeBook book = gradeBook(BUDGET, 3, finalExam, sameSemesterCredit, earlierExam, finalExam, regularCredit,
-                physics, practice, algorithms, thesis);
+        GradeBook book = gradeBook(BUDGET, 3, finalExam, sameSemesterCredit, earlierExam,
+                finalExam, regularCredit, physics, practice, algorithms, thesis);
 
-        assertEquals(List.of(sameSemesterCredit, earlierExam, finalExam, regularCredit, physics, practice,
-                algorithms, thesis), book.getCurriculum());
+        assertEquals(List.of(sameSemesterCredit, earlierExam, finalExam, regularCredit,
+                physics, practice, algorithms, thesis), book.getCurriculum());
         addGrade(book, earlierExam, SATISFACTORY);
         addGrade(book, sameSemesterCredit, SATISFACTORY);
         addGrade(book, regularCredit, PASSED);
         assertTrue(book.canGetHonorsDiploma(), "Тройки за неитоговые аттестации не учитываются");
 
         addGrade(book, physics, GOOD);
-        assertTrue(book.canGetHonorsDiploma(), "Три прогнозируемые пятёрки из четырёх дают ровно 75%");
+        assertTrue(book.canGetHonorsDiploma(),
+                "Три прогнозируемые пятёрки из четырёх дают ровно 75%");
         addGrade(book, practice, GOOD);
-        assertFalse(book.canGetHonorsDiploma(), "Две четвёрки снижают максимально возможную долю пятёрок до 50%");
+        assertFalse(book.canGetHonorsDiploma(),
+                "Две четвёрки снижают максимально возможную долю пятёрок до 50%");
 
         addGrade(book, physics, EXCELLENT);
         addGrade(book, practice, EXCELLENT);
-        assertTrue(book.canGetHonorsDiploma(), "Прогноз учитывает улучшенные после пересдач оценки");
+        assertTrue(book.canGetHonorsDiploma(),
+                "Прогноз учитывает улучшенные после пересдач оценки");
         addGrade(book, finalExam, SATISFACTORY);
-        assertFalse(book.canGetHonorsDiploma(), "Итоговая тройка мешает получить диплом даже при 75% пятёрок");
+        assertFalse(book.canGetHonorsDiploma(),
+                "Итоговая тройка мешает получить диплом даже при 75% пятёрок");
 
-        assertFalse(gradeBook(BUDGET, 1, earlierExam).canGetHonorsDiploma(), "В плане нет защиты ВКР");
-        assertFalse(gradeBook(BUDGET, 1, thesis).canGetHonorsDiploma(), "В плане нет итоговых оценок помимо ВКР");
+        assertFalse(gradeBook(BUDGET, 1, earlierExam).canGetHonorsDiploma(),
+                "В плане нет защиты ВКР");
+        assertFalse(gradeBook(BUDGET, 1, thesis).canGetHonorsDiploma(),
+                "В плане нет итоговых оценок помимо ВКР");
     }
 
     @Test
@@ -232,7 +252,8 @@ class GradeBookTest {
         addGrade(book, exam, EXCELLENT);
         addGrade(book, credit, EXCELLENT);
         addGrade(book, thesis, EXCELLENT);
-        assertFalse(book.canGetHonorsDiploma(), "После защиты учитываются только фактические оценки");
+        assertFalse(book.canGetHonorsDiploma(),
+                "После защиты учитываются только фактические оценки");
 
         addGrade(book, practice, EXCELLENT);
         assertTrue(book.canGetHonorsDiploma());
@@ -242,16 +263,19 @@ class GradeBookTest {
         addGrade(book, thesis, EXCELLENT);
         assertTrue(book.canGetHonorsDiploma(), "Учитывается последняя оценка за ВКР");
         addGrade(book, practice, GOOD);
-        assertFalse(book.canGetHonorsDiploma(), "Двух пятёрок из трёх недостаточно, оценка за ВКР проверяется отдельно");
+        assertFalse(book.canGetHonorsDiploma(),
+                "Двух пятёрок из трёх недостаточно, оценка за ВКР проверяется отдельно");
         addGrade(book, practice, EXCELLENT);
-        assertTrue(book.canGetHonorsDiploma(), "Актуальные оценки после пересдач соответствуют требованиям");
+        assertTrue(book.canGetHonorsDiploma(),
+                "Актуальные оценки после пересдач соответствуют требованиям");
     }
 
     @Test
     void checksAllRequiredResultsOfLastSessionForIncreasedScholarship() {
         CurriculumEntry olderExam = new CurriculumEntry("Алгебра", 1, EXAM);
         CurriculumEntry exam = new CurriculumEntry("Алгебра", 2, EXAM);
-        CurriculumEntry differentiatedCredit = new CurriculumEntry("Физика", 2, DIFFERENTIATED_CREDIT);
+        CurriculumEntry differentiatedCredit =
+                new CurriculumEntry("Физика", 2, DIFFERENTIATED_CREDIT);
         CurriculumEntry practice = new CurriculumEntry("Практика", 2, PRACTICE_DEFENSE);
         CurriculumEntry credit = new CurriculumEntry("Физкультура", 2, CREDIT);
         CurriculumEntry test = new CurriculumEntry("Алгебра", 2, TEST);
@@ -273,32 +297,39 @@ class GradeBookTest {
         assertFalse(book.canGetIncreasedScholarship(), "Нет результата защиты практики");
 
         addGrade(book, practice, EXCELLENT);
-        assertTrue(book.canGetIncreasedScholarship(), "Все обязательные аттестации второго семестра закрыты");
+        assertTrue(book.canGetIncreasedScholarship(),
+                "Все обязательные аттестации второго семестра закрыты");
         book.setEducationForm(PAID);
         assertFalse(book.canGetIncreasedScholarship(), "Студент учится на платной основе");
 
         GradeBook retakeBook = gradeBook(BUDGET, 3, exam);
         addGrade(retakeBook, exam, GOOD);
-        assertFalse(retakeBook.canGetIncreasedScholarship(), "За экзамен с первой попытки получена четвёрка");
+        assertFalse(retakeBook.canGetIncreasedScholarship(),
+                "За экзамен с первой попытки получена четвёрка");
         addGrade(retakeBook, exam, EXCELLENT);
-        assertFalse(retakeBook.canGetIncreasedScholarship(), "Пятёрка после пересдачи не даёт права на стипендию");
+        assertFalse(retakeBook.canGetIncreasedScholarship(),
+                "Пятёрка после пересдачи не даёт права на стипендию");
 
         GradeBook creditBook = gradeBook(BUDGET, 3, credit);
         addGrade(creditBook, credit, NOT_PASSED);
         assertFalse(creditBook.canGetIncreasedScholarship(), "Обычный зачёт не сдан");
         addGrade(creditBook, credit, PASSED);
-        assertFalse(creditBook.canGetIncreasedScholarship(), "Обычный зачёт сдан со второй попытки");
+        assertFalse(creditBook.canGetIncreasedScholarship(),
+                "Обычный зачёт сдан со второй попытки");
 
         GradeBook withoutFinalAssessments = gradeBook(BUDGET, 3, test);
         addGrade(withoutFinalAssessments, test, EXCELLENT);
-        assertFalse(withoutFinalAssessments.canGetIncreasedScholarship(), "В сессии нет итоговых аттестаций");
+        assertFalse(withoutFinalAssessments.canGetIncreasedScholarship(),
+                "В сессии нет итоговых аттестаций");
     }
 
-    private static GradeBook gradeBook(EducationForm form, int semester, CurriculumEntry... curriculum) {
+    private static GradeBook gradeBook(
+            EducationForm form, int semester, CurriculumEntry... curriculum) {
         return new GradeBook(form, semester, List.of(curriculum));
     }
 
     private static void addGrade(GradeBook book, CurriculumEntry assessment, Grade grade) {
-        book.addGrade(new GradeEntry(assessment.subject(), assessment.semester(), assessment.assessmentType(), grade));
+        book.addGrade(new GradeEntry(
+                assessment.subject(), assessment.semester(), assessment.assessmentType(), grade));
     }
 }
