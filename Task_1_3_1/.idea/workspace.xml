@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5a90c3ef-0a20-473b-91ef-4e9fde6e0783" name="Changes" comment="я">
+      <change beforePath="$PROJECT_DIR$/src/test/java/KmpSubstringSearcherTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/KmpSubstringSearcherTest.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0000000044757775" />
+      <entry key="M2" value="1.000067712773245" />
+      <entry key="M5" value="1.0321225509585625" />
+      <entry key="M10" value="1.400031197179429" />
+      <entry key="M15" value="2.005965478064431" />
+      <entry key="M30" value="3.617386717001555" />
+      <entry key="H1" value="5.26748344295936" />
+      <entry key="H2" value="6.461718767879813" />
+      <entry key="H4" value="7.182156424923882" />
+      <entry key="D1" value="7.856382247879427" />
+      <entry key="W1" value="7.979296557462817" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="5.421318346499919E-255" />
+      <entry key="S5" value="2.9094387590211677E-102" />
+      <entry key="S10" value="2.4021515423831403E-51" />
+      <entry key="S30" value="2.1239585454989913E-17" />
+      <entry key="S60" value="6.516839087976149E-9" />
+      <entry key="M2" value="1.1416178205876736E-4" />
+      <entry key="M5" value="0.04014423916040607" />
+      <entry key="M10" value="0.28335188306043285" />
+      <entry key="M15" value="0.5435347150119361" />
+      <entry key="M30" value="1.0426260816627624" />
+      <entry key="H1" value="1.4440401750636613" />
+      <entry key="H2" value="1.6994352894397085" />
+      <entry key="H4" value="1.8436026049590464" />
+      <entry key="D1" value="1.9730414773990637" />
+      <entry key="W1" value="1.996126347208508" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.00189971669416462" />
+      <entry key="MS500" value="0.2855865617121363" />
+      <entry key="S2" value="0.7310287242000166" />
+      <entry key="S5" value="0.8822136575021938" />
+      <entry key="S10" value="0.9392622943045217" />
+      <entry key="S30" value="0.9793297841138878" />
+      <entry key="S60" value="0.9896109364791452" />
+      <entry key="M2" value="0.9949726512145334" />
+      <entry key="M5" value="1.070027428818071" />
+      <entry key="M10" value="1.6818015209144659" />
+      <entry key="M15" value="2.5481149230436766" />
+      <entry key="M30" value="4.659000071689552" />
+      <entry key="H1" value="6.710887313900679" />
+      <entry key="H2" value="8.16079430577428" />
+      <entry key="H4" value="9.025567369756999" />
+      <entry key="D1" value="9.829390014212525" />
+      <entry key="W1" value="9.975418043706792" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MAJLWwb71Eyarpfw5qnmFOLiVS" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.KmpSubstringSearcherTest.shouldFindOverlappingSubstrings.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.KmpSubstringSearcherTest.shouldFindRussianSubstring.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.KmpSubstringSearcherTest.shouldHandleUnicodeAndBufferBoundary.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Task__1__3__1&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;/Users/pavelfedorenko/IdeaProjects/OOP1/Task_1_3_1/src/main/java/org/example/Main.java&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RunManager" selected="Gradle.KmpSubstringSearcherTest.shouldHandleUnicodeAndBufferBoundary">
+    <configuration name="KmpSubstringSearcherTest.shouldFindOverlappingSubstrings" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;KmpSubstringSearcherTest.shouldFindOverlappingSubstrings&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
+    <configuration name="KmpSubstringSearcherTest.shouldFindRussianSubstring" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;KmpSubstringSearcherTest.shouldFindRussianSubstring&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
+    <configuration name="KmpSubstringSearcherTest.shouldHandleUnicodeAndBufferBoundary" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;KmpSubstringSearcherTest.shouldHandleUnicodeAndBufferBoundary&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Gradle.KmpSubstringSearcherTest.shouldHandleUnicodeAndBufferBoundary" />
+        <item itemvalue="Gradle.KmpSubstringSearcherTest.shouldFindOverlappingSubstrings" />
+        <item itemvalue="Gradle.KmpSubstringSearcherTest.shouldFindRussianSubstring" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2df11533d9fe-intellij.indexing.shared.core-IU-262.11879.100" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.11879.100" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5a90c3ef-0a20-473b-91ef-4e9fde6e0783" name="Changes" comment="" />
+      <created>1794787384628</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794787384628</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="init" />
+    <MESSAGE value="префикс функция" />
+    <MESSAGE value="я" />
+    <option name="LAST_COMMIT_MESSAGE" value="я" />
+  </component>
+</project>
